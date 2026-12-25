@@ -1,0 +1,71 @@
+@model IEnumerable<MilitaryRole>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">הוספה חדשה</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.RoleName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MinDapar)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MinYomHameaScore)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CorpsId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Corps)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Keywords)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.RoleName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MinDapar)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MinYomHameaScore)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CorpsId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Corps)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Keywords)
+            </td>
+            <td>
+                <a asp-action="עריכה" asp-route-id="@item.Id">עריכה</a> |
+                <a asp-action="פרטים" asp-route-id="@item.Id">פרטים</a> |
+                <a asp-action="מחיקה" asp-route-id="@item.Id">מחיקה</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

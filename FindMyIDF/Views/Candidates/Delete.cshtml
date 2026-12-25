@@ -1,0 +1,58 @@
+@model Candidate
+
+@{
+    ViewData["Title"] = "מחיקה";
+}
+
+<h1>מחיקה</h1>
+
+<h3>Are you sure you want to מחיקה this?</h3>
+<div>
+    <h4>Candidate</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FullName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FullName)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Dapar)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Dapar)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.YomHameaScore)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.YomHameaScore)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FavoriteRoleId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FavoriteRoleId)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FavoriteRole)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FavoriteRole)
+        </dd>
+    </dl>
+    <form asp-action="מחיקה">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="מחיקה" class="btn btn-danger" /> |
+        <a asp-action="Index">חזרה לרשימה</a>
+    </form>
+</div>

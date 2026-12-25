@@ -955,7 +955,7 @@ function createCache() {
 		if ( keys.push( key + " " ) > Expr.cacheLength ) {
 
 			// Only keep the most recent entries
-			delete cache[ keys.shift() ];
+			מחיקה cache[ keys.shift() ];
 		}
 		return ( cache[ key + " " ] = value );
 	}
@@ -3996,7 +3996,7 @@ Data.prototype = {
 
 				// Otherwise secure it in a non-enumerable property
 				// configurable must be true to allow the property to be
-				// deleted when data is removed
+				// מחיקהd when data is removed
 				} else {
 					Object.defineProperty( owner, this.expando, {
 						value: value,
@@ -4094,7 +4094,7 @@ Data.prototype = {
 			i = key.length;
 
 			while ( i-- ) {
-				delete cache[ key[ i ] ];
+				מחיקה cache[ key[ i ] ];
 			}
 		}
 
@@ -4108,7 +4108,7 @@ Data.prototype = {
 			if ( owner.nodeType ) {
 				owner[ this.expando ] = undefined;
 			} else {
-				delete owner[ this.expando ];
+				מחיקה owner[ this.expando ];
 			}
 		}
 	},
@@ -4130,7 +4130,7 @@ var dataUser = new Data();
 //		paths to a single mechanism.
 //	3. Use the same single mechanism to support "private" and "user" data.
 //	4. _Never_ expose "private" data to user code (TODO: Drop _data, _removeData)
-//	5. Avoid exposing implementation details on user objects (eg. expando properties)
+//	5. Avoid exposing implementation פרטים on user objects (eg. expando properties)
 //	6. Provide a clear path for implementation upgrade to WeakMap in 2014
 
 var rbrace = /^(?:\{[\w\W]*\}|\[[\w\W]*\])$/,
@@ -4338,7 +4338,7 @@ jQuery.extend( {
 			}
 
 			// Clear up the last queue stop function
-			delete hooks.stop;
+			מחיקה hooks.stop;
 			fn.call( elem, next, hooks );
 		}
 
@@ -5084,7 +5084,7 @@ jQuery.event = {
 					jQuery.removeEvent( elem, type, elemData.handle );
 				}
 
-				delete events[ type ];
+				מחיקה events[ type ];
 			}
 		}
 
@@ -5781,7 +5781,7 @@ var
 
 	// Support: IE <=10 - 11, Edge 12 - 13 only
 	// In IE/Edge using regex groups here causes severe slowdowns.
-	// See https://connect.microsoft.com/IE/feedback/details/1736512/
+	// See https://connect.microsoft.com/IE/feedback/פרטים/1736512/
 	rnoInnerhtml = /<script|<style|<link/i,
 
 	// checked="checked" or checked
@@ -6049,13 +6049,13 @@ jQuery.extend( {
 					}
 
 					// Support: Chrome <=35 - 45+
-					// Assign undefined instead of using delete, see Data#remove
+					// Assign undefined instead of using מחיקה, see Data#remove
 					elem[ dataPriv.expando ] = undefined;
 				}
 				if ( elem[ dataUser.expando ] ) {
 
 					// Support: Chrome <=35 - 45+
-					// Assign undefined instead of using delete, see Data#remove
+					// Assign undefined instead of using מחיקה, see Data#remove
 					elem[ dataUser.expando ] = undefined;
 				}
 			}
@@ -6508,7 +6508,7 @@ function addGetHookIf( conditionFn, hookFn ) {
 
 				// Hook not needed (or it's not possible to use it due
 				// to missing dependency), remove it.
-				delete this.get;
+				מחיקה this.get;
 				return;
 			}
 
@@ -7249,7 +7249,7 @@ function defaultPrefilter( elem, props, opts ) {
 	for ( prop in props ) {
 		value = props[ prop ];
 		if ( rfxtypes.test( value ) ) {
-			delete props[ prop ];
+			מחיקה props[ prop ];
 			toggle = toggle || value === "toggle";
 			if ( value === ( hidden ? "hide" : "show" ) ) {
 
@@ -7397,13 +7397,13 @@ function propFilter( props, specialEasing ) {
 
 		if ( index !== name ) {
 			props[ name ] = value;
-			delete props[ index ];
+			מחיקה props[ index ];
 		}
 
 		hooks = jQuery.cssHooks[ name ];
 		if ( hooks && "expand" in hooks ) {
 			value = hooks.expand( value );
-			delete props[ name ];
+			מחיקה props[ name ];
 
 			// Not quite $.extend, this won't overwrite existing keys.
 			// Reusing 'index' because we have the correct "name"
@@ -7427,7 +7427,7 @@ function Animation( elem, properties, options ) {
 		deferred = jQuery.Deferred().always( function() {
 
 			// Don't match elem in the :animated selector
-			delete tick.elem;
+			מחיקה tick.elem;
 		} ),
 		tick = function() {
 			if ( stopped ) {
@@ -7660,7 +7660,7 @@ jQuery.fn.extend( {
 	stop: function( type, clearQueue, gotoEnd ) {
 		var stopQueue = function( hooks ) {
 			var stop = hooks.stop;
-			delete hooks.stop;
+			מחיקה hooks.stop;
 			stop( gotoEnd );
 		};
 
@@ -7747,7 +7747,7 @@ jQuery.fn.extend( {
 			}
 
 			// Turn off finishing flag
-			delete data.finish;
+			מחיקה data.finish;
 		} );
 	}
 } );
@@ -8006,7 +8006,7 @@ jQuery.fn.extend( {
 
 	removeProp: function( name ) {
 		return this.each( function() {
-			delete this[ jQuery.propFix[ name ] || name ];
+			מחיקה this[ jQuery.propFix[ name ] || name ];
 		} );
 	}
 } );
@@ -8123,7 +8123,7 @@ jQuery.each( [
 	"colSpan",
 	"useMap",
 	"frameBorder",
-	"contentEditable"
+	"contentעריכהable"
 ], function() {
 	jQuery.propFix[ this.toLowerCase() ] = this;
 } );
@@ -9426,7 +9426,7 @@ jQuery.extend( {
 				cacheURL += ( rquery.test( cacheURL ) ? "&" : "?" ) + s.data;
 
 				// trac-9682: remove data so that it's not used in an eventual retry
-				delete s.data;
+				מחיקה s.data;
 			}
 
 			// Add or update anti-cache param if needed

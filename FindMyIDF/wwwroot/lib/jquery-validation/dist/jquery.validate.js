@@ -143,7 +143,7 @@ $.extend( $.fn, {
 	// https://jqueryvalidation.org/rules/
 	rules: function( command, argument ) {
 		var element = this[ 0 ],
-			isContentEditable = typeof this.attr( "contenteditable" ) !== "undefined" && this.attr( "contenteditable" ) !== "false",
+			isContentעריכהable = typeof this.attr( "contentעריכהable" ) !== "undefined" && this.attr( "contentעריכהable" ) !== "false",
 			settings, staticRules, existingRules, data, param, filtered;
 
 		// If nothing is selected, return empty object; can't chain anyway
@@ -151,7 +151,7 @@ $.extend( $.fn, {
 			return;
 		}
 
-		if ( !element.form && isContentEditable ) {
+		if ( !element.form && isContentעריכהable ) {
 			element.form = this.closest( "form" )[ 0 ];
 			element.name = this.attr( "name" );
 		}
@@ -169,7 +169,7 @@ $.extend( $.fn, {
 				$.extend( existingRules, $.validator.normalizeRule( argument ) );
 
 				// Remove messages from rules, but allow them to be set separately
-				delete existingRules.messages;
+				מחיקה existingRules.messages;
 				staticRules[ element.name ] = existingRules;
 				if ( argument.messages ) {
 					settings.messages[ element.name ] = $.extend( settings.messages[ element.name ], argument.messages );
@@ -177,13 +177,13 @@ $.extend( $.fn, {
 				break;
 			case "remove":
 				if ( !argument ) {
-					delete staticRules[ element.name ];
+					מחיקה staticRules[ element.name ];
 					return existingRules;
 				}
 				filtered = {};
 				$.each( argument.split( /\s/ ), function( index, method ) {
 					filtered[ method ] = existingRules[ method ];
-					delete existingRules[ method ];
+					מחיקה existingRules[ method ];
 				} );
 				return filtered;
 			}
@@ -201,14 +201,14 @@ $.extend( $.fn, {
 		// Make sure required is at front
 		if ( data.required ) {
 			param = data.required;
-			delete data.required;
+			מחיקה data.required;
 			data = $.extend( { required: param }, data );
 		}
 
 		// Make sure remote is at back
 		if ( data.remote ) {
 			param = data.remote;
-			delete data.remote;
+			מחיקה data.remote;
 			data = $.extend( data, { remote: param } );
 		}
 
@@ -420,10 +420,10 @@ $.extend( $.validator, {
 			} );
 
 			function delegate( event ) {
-				var isContentEditable = typeof $( this ).attr( "contenteditable" ) !== "undefined" && $( this ).attr( "contenteditable" ) !== "false";
+				var isContentעריכהable = typeof $( this ).attr( "contentעריכהable" ) !== "undefined" && $( this ).attr( "contentעריכהable" ) !== "false";
 
-				// Set form expando on contenteditable
-				if ( !this.form && isContentEditable ) {
+				// Set form expando on contentעריכהable
+				if ( !this.form && isContentעריכהable ) {
 					this.form = $( this ).closest( "form" )[ 0 ];
 					this.name = $( this ).attr( "name" );
 				}
@@ -444,7 +444,7 @@ $.extend( $.validator, {
 			var focusListeners = [ ":text", "[type='password']", "[type='file']", "select", "textarea", "[type='number']", "[type='search']",
 								"[type='tel']", "[type='url']", "[type='email']", "[type='datetime']", "[type='date']", "[type='month']",
 								"[type='week']", "[type='time']", "[type='datetime-local']", "[type='range']", "[type='color']",
-								"[type='radio']", "[type='checkbox']", "[contenteditable]", "[type='button']" ];
+								"[type='radio']", "[type='checkbox']", "[contentעריכהable]", "[type='button']" ];
 			var clickListeners = [ "select", "option", "[type='radio']", "[type='checkbox']" ];
 			$( this.currentForm )
 				.on( "focusin.validate focusout.validate keyup.validate", focusListeners.concat( this.settings.customElements ).join( ", " ), delegate )
@@ -487,7 +487,7 @@ $.extend( $.validator, {
 				rs, group;
 
 			if ( checkElement === undefined ) {
-				delete this.invalid[ cleanElement.name ];
+				מחיקה this.invalid[ cleanElement.name ];
 			} else {
 				this.prepareElement( checkElement );
 				this.currentElements = $( checkElement );
@@ -649,7 +649,7 @@ $.extend( $.validator, {
 		elements: function() {
 			var validator = this,
 				rulesCache = {},
-				selectors = [ "input", "select", "textarea", "[contenteditable]" ];
+				selectors = [ "input", "select", "textarea", "[contentעריכהable]" ];
 
 			// Select all valid inputs inside the form (no submit or reset buttons)
 			return $( this.currentForm )
@@ -657,15 +657,15 @@ $.extend( $.validator, {
 			.not( ":submit, :reset, :image, :disabled" )
 			.not( this.settings.ignore )
 			.filter( function() {
-				var name = this.name || $( this ).attr( "name" ); // For contenteditable
-				var isContentEditable = typeof $( this ).attr( "contenteditable" ) !== "undefined" && $( this ).attr( "contenteditable" ) !== "false";
+				var name = this.name || $( this ).attr( "name" ); // For contentעריכהable
+				var isContentעריכהable = typeof $( this ).attr( "contentעריכהable" ) !== "undefined" && $( this ).attr( "contentעריכהable" ) !== "false";
 
 				if ( !name && validator.settings.debug && window.console ) {
 					console.error( "%o has no name assigned", this );
 				}
 
-				// Set form expando on contenteditable
-				if ( isContentEditable ) {
+				// Set form expando on contentעריכהable
+				if ( isContentעריכהable ) {
 					this.form = $( this ).closest( "form" )[ 0 ];
 					this.name = name;
 				}
@@ -720,7 +720,7 @@ $.extend( $.validator, {
 		elementValue: function( element ) {
 			var $element = $( element ),
 				type = element.type,
-				isContentEditable = typeof $element.attr( "contenteditable" ) !== "undefined" && $element.attr( "contenteditable" ) !== "false",
+				isContentעריכהable = typeof $element.attr( "contentעריכהable" ) !== "undefined" && $element.attr( "contentעריכהable" ) !== "false",
 				val, idx;
 
 			if ( type === "radio" || type === "checkbox" ) {
@@ -729,7 +729,7 @@ $.extend( $.validator, {
 				return element.validity.badInput ? "NaN" : $element.val();
 			}
 
-			if ( isContentEditable ) {
+			if ( isContentעריכהable ) {
 				val = $element.text();
 			} else {
 				val = $element.val();
@@ -793,8 +793,8 @@ $.extend( $.validator, {
 			if ( normalizer ) {
 				val = normalizer.call( element, val );
 
-				// Delete the normalizer from rules to avoid treating it as a pre-defined method.
-				delete rules.normalizer;
+				// מחיקה the normalizer from rules to avoid treating it as a pre-defined method.
+				מחיקה rules.normalizer;
 			}
 
 			for ( method in rules ) {
@@ -1146,7 +1146,7 @@ $.extend( $.validator, {
 			if ( this.pendingRequest < 0 ) {
 				this.pendingRequest = 0;
 			}
-			delete this.pending[ element.name ];
+			מחיקה this.pending[ element.name ];
 			$( element ).removeClass( this.settings.pendingClass );
 			if ( valid && this.pendingRequest === 0 && this.formSubmitted && this.form() && this.pendingRequest === 0 ) {
 				$( this.currentForm ).trigger( "submit" );
@@ -1180,7 +1180,7 @@ $.extend( $.validator, {
 					this.pendingRequest = 0;
 				}
 
-				delete this.pending[ element.name ];
+				מחיקה this.pending[ element.name ];
 				$( element ).removeClass( this.settings.pendingClass );
 			}
 		},
@@ -1229,7 +1229,7 @@ $.extend( $.validator, {
 		dateISO: { dateISO: true },
 		number: { number: true },
 		digits: { digits: true },
-		creditcard: { creditcard: true }
+		crעריכהcard: { crעריכהcard: true }
 	},
 
 	addClassRules: function( className, rules ) {
@@ -1306,7 +1306,7 @@ $.extend( $.validator, {
 
 		// 'maxlength' may be returned as -1, 2147483647 ( IE ) and 524288 ( safari ) for text inputs
 		if ( rules.maxlength && /-1|2147483647|524288/.test( rules.maxlength ) ) {
-			delete rules.maxlength;
+			מחיקה rules.maxlength;
 		}
 
 		return rules;
@@ -1348,7 +1348,7 @@ $.extend( $.validator, {
 
 			// Ignore rule when param is explicitly false, eg. required:false
 			if ( val === false ) {
-				delete rules[ prop ];
+				מחיקה rules[ prop ];
 				return;
 			}
 			if ( val.param || val.depends ) {
@@ -1365,7 +1365,7 @@ $.extend( $.validator, {
 					rules[ prop ] = val.param !== undefined ? val.param : true;
 				} else {
 					$.data( element.form, "validator" ).resetElements( $( element ) );
-					delete rules[ prop ];
+					מחיקה rules[ prop ];
 				}
 			}
 		} );
@@ -1398,13 +1398,13 @@ $.extend( $.validator, {
 			// Auto-create ranges
 			if ( rules.min != null && rules.max != null ) {
 				rules.range = [ rules.min, rules.max ];
-				delete rules.min;
-				delete rules.max;
+				מחיקה rules.min;
+				מחיקה rules.max;
 			}
 			if ( rules.minlength != null && rules.maxlength != null ) {
 				rules.rangelength = [ rules.minlength, rules.maxlength ];
-				delete rules.minlength;
-				delete rules.maxlength;
+				מחיקה rules.minlength;
+				מחיקה rules.maxlength;
 			}
 		}
 
@@ -1696,7 +1696,7 @@ if ( $.ajaxPrefilter ) {
 $.ajaxAbort = function( port ) {
 	if ( pendingRequests[ port ] ) {
 		pendingRequests[ port ].abort();
-		delete pendingRequests[ port ];
+		מחיקה pendingRequests[ port ];
 	}
 };
 return $;

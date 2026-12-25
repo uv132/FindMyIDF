@@ -1,0 +1,59 @@
+@model IEnumerable<Candidate>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">הוספה חדשה</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FullName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Dapar)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.YomHameaScore)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FavoriteRoleId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FavoriteRole)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.FullName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Dapar)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.YomHameaScore)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FavoriteRoleId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FavoriteRole)
+            </td>
+            <td>
+                <a asp-action="עריכה" asp-route-id="@item.Id">עריכה</a> |
+                <a asp-action="פרטים" asp-route-id="@item.Id">פרטים</a> |
+                <a asp-action="מחיקה" asp-route-id="@item.Id">מחיקה</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

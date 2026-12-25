@@ -83,13 +83,13 @@ namespace FindMyIDF.Migrations
                         column: x => x.KeywordsId,
                         principalTable: "Keywords",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onמחיקה: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_KeywordMilitaryRole_MilitaryRoles_RolesId",
                         column: x => x.RolesId,
                         principalTable: "MilitaryRoles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onמחיקה: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -113,7 +113,7 @@ namespace FindMyIDF.Migrations
                 column: "CorpsId",
                 principalTable: "Corps",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onמחיקה: ReferentialAction.Cascade);
         }
 
         /// <inheritdoc />

@@ -1,31 +1,189 @@
-html {
-  font-size: 14px;
-}
+/* =========================================
+   שיבוץ פיצוץ - Multi-Section Style
+   מותאם אך ורק לפלטת 6 הצבעים החדשה
+   ========================================= */
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600&display=swap');
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+    --mahogany: #250209;
+    --raspberry: #89235B;
+    --berry: #BA006D;
+    --petal: #FFCAE4;
+    --snow: #FFF3F2;
+    --icy-blue: #D9EAFE;
 }
 
 body {
-  margin-bottom: 60px;
+    direction: rtl;
+    text-align: right;
+    font-family: 'Poppins', "Segoe UI", Tahoma, Arial, sans-serif;
+    background-color: var(--snow);
+    color: var(--mahogany);
+    margin: 0;
+    padding: 0;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* טיפוגרפיה */
+h1, h2, h3 {
+    font-family: 'Playfair Display', "Segoe UI", serif;
+    letter-spacing: 0.5px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+h1 {
+    color: var(--raspberry);
+    font-size: 2.5em;
+    text-align: center;
+    margin: 40px 0 30px 0;
+    letter-spacing: 1px;
 }
+
+/* =========================================
+1. כרטיס ראשי (parent-card) - בלוק ורוד רך
+   ========================================= */
+.parent-card {
+    background-color: var(--petal);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 35px;
+    box-shadow: 0 10px 30px rgba(37, 2, 9, 0.12);
+    border: 1px solid var(--raspberry);
+    color: var(--mahogany);
+}
+
+    .parent-card h2 {
+        color: var(--raspberry);
+        font-size: 2.2em;
+        margin-top: 0;
+    }
+
+/* שדות פנימיים - רקע תכלת קרח נקי */
+.parent-fields {
+    display: flex;
+    gap: 40px;
+    margin-top: 25px;
+    background-color: var(--icy-blue);
+    padding: 20px 30px;
+    border-radius: 14px;
+    color: var(--mahogany);
+    border: 1px solid var(--petal);
+}
+
+.field-label {
+    font-weight: 600;
+    color: var(--berry);
+    font-size: 0.85em;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+2. אזור פריטים מקושרים (children-section) - פטל עמוק
+   ========================================= */
+.children-section {
+    background-color: var(--raspberry);
+    padding: 40px;
+    border-radius: 20px;
+    color: var(--snow);
+    box-shadow: 0 10px 30px rgba(37, 2, 9, 0.16);
+}
+
+    .children-section h3 {
+        color: var(--snow);
+        font-size: 1.9em;
+        margin-top: 0;
+        margin-bottom: 25px;
+    }
+
+/* תגית המספר - ורוד Berry */
+.count-badge {
+    background-color: var(--berry);
+    color: var(--snow);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.7em;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+/* =========================================
+3. טבלה עם רקע פסים מהפלטה בלבד
+   ========================================= */
+.table, .data-table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: repeating-linear-gradient( 45deg, var(--snow), var(--snow) 15px, var(--petal) 15px, var(--petal) 30px );
+    border: 2px solid var(--raspberry);
+    margin-top: 25px;
+    box-shadow: 0 8px 25px rgba(37, 2, 9, 0.08);
+}
+
+    /* ראש הטבלה - Mahogany כהה */
+    .table th, .data-table th {
+        background-color: var(--mahogany);
+        color: var(--snow);
+        padding: 18px 24px;
+        font-family: 'Playfair Display', "Segoe UI", serif;
+        font-weight: 600;
+        font-size: 1.05em;
+        letter-spacing: 1px;
+        border: none;
+    }
+
+    .table td, .data-table td {
+        padding: 18px 24px;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--petal);
+        color: var(--mahogany);
+        font-size: 0.95em;
+        font-weight: 500;
+        background-color: rgba(255, 243, 242, 0.88);
+    }
+
+    /* אפקט ריחוף - רקע תכלת קרח */
+    .table tbody tr:hover td, .data-table tbody tr:hover td {
+        background-color: var(--icy-blue);
+        color: var(--mahogany);
+    }
+
+    /* =========================================
+4. כפתורים מעוצבים בסגנון תגיות מותג
+   ========================================= */
+    .table td a, .btn-פרטים {
+        display: inline-block;
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 0.85em;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin: 3px;
+        transition: all 0.25s ease;
+    }
+
+        /* עריכה - פטל עמוק */
+        .table td a[href*="עריכה"] {
+            background-color: var(--raspberry);
+            color: var(--snow) !important;
+            border: 1px solid var(--raspberry);
+        }
+
+            .table td a[href*="עריכה"]:hover {
+                background-color: var(--mahogany);
+                border-color: var(--mahogany);
+                transform: translateY(-2px);
+            }
+
+        /* פרטים - ורוד Berry */
+        .table td a[href*="פרטים"], .btn-פרטים {
+            background-color: var(--berry);
+            color: var(--snow) !important;
+            border: 1px solid var(--berry);
+        }
+
+            .table td a[href*="פרטים"]:hover, .btn-פרטים:hover {
+                background-

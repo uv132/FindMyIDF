@@ -1,0 +1,64 @@
+@model MilitaryRole
+
+@{
+    ViewData["Title"] = "עריכה";
+}
+
+<h1>עריכה</h1>
+
+<h4>MilitaryRole</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="עריכה">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="RoleName" class="control-label"></label>
+                <input asp-for="RoleName" class="form-control" />
+                <span asp-validation-for="RoleName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MinDapar" class="control-label"></label>
+                <input asp-for="MinDapar" class="form-control" />
+                <span asp-validation-for="MinDapar" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MinYomHameaScore" class="control-label"></label>
+                <input asp-for="MinYomHameaScore" class="form-control" />
+                <span asp-validation-for="MinYomHameaScore" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CorpsId" class="control-label"></label>
+                <input asp-for="CorpsId" class="form-control" />
+                <span asp-validation-for="CorpsId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Corps" class="control-label"></label>
+                <input asp-for="Corps" class="form-control" />
+                <span asp-validation-for="Corps" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Keywords" class="control-label"></label>
+                <input asp-for="Keywords" class="form-control" />
+                <span asp-validation-for="Keywords" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="שמירה" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">חזרה לרשימה</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

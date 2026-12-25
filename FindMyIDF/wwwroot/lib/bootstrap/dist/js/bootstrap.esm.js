@@ -44,11 +44,11 @@ const Data = {
       return;
     }
     const instanceMap = elementMap.get(element);
-    instanceMap.delete(key);
+    instanceMap.מחיקה(key);
 
     // free up element references if there are no instances left for an element
     if (instanceMap.size === 0) {
-      elementMap.delete(element);
+      elementMap.מחיקה(element);
     }
   }
 };
@@ -145,14 +145,14 @@ const isVisible = element => {
     return false;
   }
   const elementIsVisible = getComputedStyle(element).getPropertyValue('visibility') === 'visible';
-  // Handle `details` element as its content may falsie appear visible when it is closed
-  const closedDetails = element.closest('details:not([open])');
-  if (!closedDetails) {
+  // Handle `פרטים` element as its content may falsie appear visible when it is closed
+  const closedפרטים = element.closest('פרטים:not([open])');
+  if (!closedפרטים) {
     return elementIsVisible;
   }
-  if (closedDetails !== element) {
+  if (closedפרטים !== element) {
     const summary = element.closest('summary');
-    if (summary && summary.parentNode !== closedDetails) {
+    if (summary && summary.parentNode !== closedפרטים) {
       return false;
     }
     if (summary === null) {
@@ -420,7 +420,7 @@ function removeHandler(element, events, typeEvent, handler, delegationSelector) 
     return;
   }
   element.removeEventListener(typeEvent, fn, Boolean(delegationSelector));
-  delete events[typeEvent][fn.uidEvent];
+  מחיקה events[typeEvent][fn.uidEvent];
 }
 function removeNamespacedHandlers(element, events, typeEvent, namespace) {
   const storeElementEvent = events[typeEvent] || {};
@@ -769,7 +769,7 @@ const SelectorEngine = {
     return [];
   },
   focusableChildren(element) {
-    const focusables = ['a', 'button', 'input', 'textarea', 'select', 'details', '[tabindex]', '[contenteditable="true"]'].map(selector => `${selector}:not([tabindex^="-"])`).join(',');
+    const focusables = ['a', 'button', 'input', 'textarea', 'select', 'פרטים', '[tabindex]', '[contentעריכהable="true"]'].map(selector => `${selector}:not([tabindex^="-"])`).join(',');
     return this.find(focusables, element).filter(el => !isDisabled(el) && isVisible(el));
   },
   getSelectorFromElement(element) {
@@ -3573,7 +3573,7 @@ class Tooltip extends BaseComponent {
     const dataAttributes = Manipulator.getDataAttributes(this._element);
     for (const dataAttribute of Object.keys(dataAttributes)) {
       if (DISALLOWED_ATTRIBUTES.has(dataAttribute)) {
-        delete dataAttributes[dataAttribute];
+        מחיקה dataAttributes[dataAttribute];
       }
     }
     config = {

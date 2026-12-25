@@ -1,0 +1,31 @@
+@model Corps
+
+@{
+    ViewData["Title"] = "פרטים";
+}
+
+<h1>פרטים</h1>
+
+<div>
+    <h4>Corps</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+    </dl>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Roles)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Roles)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="עריכה" asp-route-id="@Model?.Id">עריכה</a> |
+    <a asp-action="Index">חזרה לרשימה</a>
+</div>

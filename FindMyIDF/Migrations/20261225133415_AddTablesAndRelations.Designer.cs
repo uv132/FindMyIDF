@@ -146,13 +146,13 @@ namespace FindMyIDF.Migrations
                     b.HasOne("Keyword", null)
                         .WithMany()
                         .HasForeignKey("KeywordsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .Onמחיקה(מחיקהBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("MilitaryRole", null)
                         .WithMany()
                         .HasForeignKey("RolesId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .Onמחיקה(מחיקהBehavior.Cascade)
                         .IsRequired();
                 });
 
@@ -161,7 +161,7 @@ namespace FindMyIDF.Migrations
                     b.HasOne("Corps", "Corps")
                         .WithMany("Roles")
                         .HasForeignKey("CorpsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .Onמחיקה(מחיקהBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Corps");

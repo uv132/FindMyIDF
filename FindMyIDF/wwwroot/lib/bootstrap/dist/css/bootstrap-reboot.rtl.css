@@ -528,13 +528,13 @@ legend + * {
   clear: right;
 }
 
-::-webkit-datetime-edit-fields-wrapper,
-::-webkit-datetime-edit-text,
-::-webkit-datetime-edit-minute,
-::-webkit-datetime-edit-hour-field,
-::-webkit-datetime-edit-day-field,
-::-webkit-datetime-edit-month-field,
-::-webkit-datetime-edit-year-field {
+::-webkit-datetime-עריכה-fields-wrapper,
+::-webkit-datetime-עריכה-text,
+::-webkit-datetime-עריכה-minute,
+::-webkit-datetime-עריכה-hour-field,
+::-webkit-datetime-עריכה-day-field,
+::-webkit-datetime-עריכה-month-field,
+::-webkit-datetime-עריכה-year-field {
   padding: 0;
 }
 

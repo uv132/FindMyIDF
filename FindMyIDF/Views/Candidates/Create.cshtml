@@ -1,0 +1,54 @@
+@model Candidate
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Candidates</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="FullName" class="control-label"></label>
+                <input asp-for="FullName" class="form-control" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Dapar" class="control-label"></label>
+                <input asp-for="Dapar" class="form-control" />
+                <span asp-validation-for="Dapar" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="YomHameaScore" class="control-label"></label>
+                <input asp-for="YomHameaScore" class="form-control" />
+                <span asp-validation-for="YomHameaScore" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FavoriteRoleId" class="control-label"></label>
+                <input asp-for="FavoriteRoleId" class="form-control" />
+                <span asp-validation-for="FavoriteRoleId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FavoriteRole" class="control-label"></label>
+                <input asp-for="FavoriteRole" class="form-control" />
+                <span asp-validation-for="FavoriteRole" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="יצירה" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">חזרה לרשימה</a>
+</div>

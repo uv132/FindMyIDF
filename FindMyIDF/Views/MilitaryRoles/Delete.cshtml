@@ -1,0 +1,74 @@
+@model MilitaryRole
+
+@{
+    ViewData["Title"] = "מחיקה";
+}
+
+<h1>מחיקה</h1>
+
+<h3>Are you sure you want to מחיקה this?</h3>
+<div>
+    <h4>MilitaryRole</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.RoleName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.RoleName)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.MinDapar)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.MinDapar)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.MinYomHameaScore)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.MinYomHameaScore)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CorpsId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CorpsId)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Corps)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Corps)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Keywords)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Keywords)
+        </dd>
+    </dl>
+    <form asp-action="מחיקה">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="מחיקה" class="btn btn-danger" /> |
+        <a asp-action="Index">חזרה לרשימה</a>
+    </form>
+</div>
