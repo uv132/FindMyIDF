@@ -6,4 +6,7 @@ public class AppDbContext : DbContext
         : base(options) { }
 
     public DbSet<MilitaryRole> MilitaryRoles { get; set; }
+    public DbSet<Corps> Corps { get; set; }
+    public DbSet<Keyword> Keywords { get; set; }
+    public DbSet<Candidate> Candidates { get; set; }
 }

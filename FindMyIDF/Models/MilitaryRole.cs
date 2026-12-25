@@ -1,9 +1,15 @@
 ﻿public class MilitaryRole
 {
     public int Id { get; set; }
-    public string RoleName { get; set; }        // שם התפקיד
-    public string Description { get; set; }     // תיאור קצר על התפקיד
-    public int MinDapar { get; set; }           // דפ"ר מינימלי נדרש
-    public int MinYomHameaScore { get; set; }   // ציון מינימלי ביום המא"ה
-    public string Keywords { get; set; }        // מילות מפתח (למשל: "שטח, לוחמה, אתגר, פיקוד")
+    public string RoleName { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public int MinDapar { get; set; }
+    public int MinYomHameaScore { get; set; }
+
+    // מפתח זר לחיל (יחיד-לרבים)
+    public int CorpsId { get; set; }
+    public Corps? Corps { get; set; }
+
+    // קשר רבים-לרבים למילות מפתח
+    public List<Keyword> Keywords { get; set; } = new();
 }

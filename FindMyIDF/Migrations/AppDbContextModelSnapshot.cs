@@ -20,6 +20,83 @@ namespace FindMyIDF.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Candidate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Dapar")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FavoriteRoleId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("YomHameaScore")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FavoriteRoleId");
+
+                    b.ToTable("Candidates");
+                });
+
+            modelBuilder.Entity("Corps", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Corps");
+                });
+
+            modelBuilder.Entity("Keyword", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Word")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Keywords");
+                });
+
+            modelBuilder.Entity("KeywordMilitaryRole", b =>
+                {
+                    b.Property<int>("KeywordsId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RolesId")
+                        .HasColumnType("int");
+
+                    b.HasKey("KeywordsId", "RolesId");
+
+                    b.HasIndex("RolesId");
+
+                    b.ToTable("KeywordMilitaryRole");
+                });
+
             modelBuilder.Entity("MilitaryRole", b =>
                 {
                     b.Property<int>("Id")
@@ -28,11 +105,10 @@ namespace FindMyIDF.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("CorpsId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("Keywords")
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -48,7 +124,49 @@ namespace FindMyIDF.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CorpsId");
+
                     b.ToTable("MilitaryRoles");
+                });
+
+            modelBuilder.Entity("Candidate", b =>
+                {
+                    b.HasOne("MilitaryRole", "FavoriteRole")
+                        .WithMany()
+                        .HasForeignKey("FavoriteRoleId");
+
+                    b.Navigation("FavoriteRole");
+                });
+
+            modelBuilder.Entity("KeywordMilitaryRole", b =>
+                {
+                    b.HasOne("Keyword", null)
+                        .WithMany()
+                        .HasForeignKey("KeywordsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MilitaryRole", null)
+                        .WithMany()
+                        .HasForeignKey("RolesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MilitaryRole", b =>
+                {
+                    b.HasOne("Corps", "Corps")
+                        .WithMany("Roles")
+                        .HasForeignKey("CorpsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Corps");
+                });
+
+            modelBuilder.Entity("Corps", b =>
+                {
+                    b.Navigation("Roles");
                 });
 #pragma warning restore 612, 618
         }

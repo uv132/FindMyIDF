@@ -1,17 +1,40 @@
-﻿@{
-    ViewData["Title"] = "שיבוץ פיצוץ - דף הבית";
+﻿@model List<MilitaryRole>
+
+@{
+    ViewData["Title"] = "שיבוץ פיצוץ";
 }
 
-<div class="text-center" dir="rtl">
-    <h1 class="display-4">שיבוץ פיצוץ</h1>
-    <p>הדרך החכמה למצוא את התפקיד שמתאים לך בצה״ל לפי ציוני יום המא״ה, דפ״ר ומילות מפתח.</p>
+<div class="container text-end" dir="rtl">
+    <h1 class="display-5 mb-4">שיבוץ פיצוץ - תפקידים בצה״ל</h1>
 
-    <hr />
-
-    <p>3 כלי AI שיכולים לעזור לכם בתהליך:</p>
-    <ul style="list-style: none; padding: 0;">
-        <li><a href="https://gemini.google.com" target="_blank">Gemini</a></li>
-        <li><a href="https://chatgpt.com" target="_blank">ChatGPT</a></li>
-        <li><a href="https://claude.ai" target="_blank">Claude</a></li>
-    </ul>
+    @if (!Model.Any())
+    {
+        <p>עדיין אין תפקידים במסד הנתונים. אפשר להוסיף דרך SQL Server Object Explorer.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>שם התפקיד</th>
+                    <th>חיל</th>
+                    <th>דפ״ר מינימלי</th>
+                    <th>יום המא״ה מינימלי</th>
+                    <th>מילות מפתח</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var role in Model)
+                {
+                    <tr>
+                        <td>@role.RoleName</td>
+                        <td>@role.Corps?.Name</td>
+                        <td>@role.MinDapar</td>
+                        <td>@role.MinYomHameaScore</td>
+                        <td>@string.Join(", ", role.Keywords.Select(k => k.Word))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
 </div>
